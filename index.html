@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas Neón</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Gestor de Tareas</h1>
+
+        <div class="glass-panel">
+            <form id="taskForm" novalidate>
+                <div class="form-group">
+                    <input type="text" id="titulo"
+                        placeholder="Título de la tarea (Ej: Hacer Proyecto de Base de datos)" required>
+                    <span class="error-msg" id="error-titulo">El título es requerido.</span>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" id="emailResponsable" placeholder="Email del responsable (Ej: dev@empresa.com)"
+                        required>
+                    <span class="error-msg" id="error-email">Ingrese un correo electrónico válido.</span>
+                </div>
+
+                <div class="form-group">
+                    <select id="prioridad" required>
+                        <option value="">Seleccione prioridad</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                    <span class="error-msg" id="error-prioridad">Seleccione una prioridad.</span>
+                </div>
+
+                <div class="form-group">
+                    <input type="date" id="fechaVencimiento" required>
+                    <span class="error-msg" id="error-fecha">Seleccione una fecha válida.</span>
+                </div>
+
+                <button type="submit" class="btn-primary">Agregar Tarea</button>
+            </form>
+        </div>
+
+        <div class="filtros glass-panel">
+            <button class="btn-filter active" onclick="filtrar('todas')" id="btn-todas">Todas <span class="badge"
+                    id="stat-todas">0</span></button>
+            <button class="btn-filter" onclick="filtrar('pendientes')" id="btn-pendientes">Pendientes <span
+                    class="badge badge-warning" id="stat-pendientes">0</span></button>
+            <button class="btn-filter" onclick="filtrar('completadas')" id="btn-completadas">Completadas <span
+                    class="badge badge-primary" id="stat-completadas">0</span></button>
+        </div>
+
+        <ul id="listaTareas"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
