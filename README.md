@@ -31,7 +31,7 @@ Una aplicación web avanzada de gestión de tareas que permite a los usuarios or
 - **Tipografía y Rendimiento:** Uso de tipografía nativa del sistema (`Segoe UI`, `system-ui`) para garantizar la máxima legibilidad, accesibilidad y velocidad de carga.
 
 ## Demo
-[Inserta aquí tu enlace de GitHub Pages]
+https://richardmachuca-dev.github.io/formulario_gestion_de_tareas/
 
 ## Autor
 Richard Machuca A.
