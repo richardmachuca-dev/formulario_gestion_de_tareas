@@ -38,21 +38,57 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="fechaVencimiento" class="input-label">Fecha límite:</label>
                     <input type="date" id="fechaVencimiento" required>
-                    <span class="error-msg" id="error-fecha">Seleccione una fecha válida.</span>
+                    <span class="error-msg" id="error-fecha">Seleccione fecha.</span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="input-label">Hora límite:</label>
+                    <div class="time-controls-row">
+                        <div class="time-picker" id="timePickerContainer">
+                            <select id="horaSelect" required></select>
+                            <span class="time-separator">:</span>
+                            <select id="minutoSelect" required></select>
+                            <select id="ampmSelect" required>
+                                <option value="">am/pm</option>
+                                <option value="AM">am</option>
+                                <option value="PM">pm</option>
+                            </select>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="todoElDia">
+                            <label for="todoElDia" class="checkbox-label">Todo el día</label>
+                        </div>
+                    </div>
+                    <span class="error-msg" id="error-hora">Seleccione hora.</span>
                 </div>
 
                 <button type="submit" class="btn-primary">Agregar Tarea</button>
             </form>
         </div>
 
-        <div class="filtros glass-panel">
-            <button class="btn-filter active" onclick="filtrar('todas')" id="btn-todas">Todas <span class="badge"
-                    id="stat-todas">0</span></button>
-            <button class="btn-filter" onclick="filtrar('pendientes')" id="btn-pendientes">Pendientes <span
-                    class="badge badge-warning" id="stat-pendientes">0</span></button>
-            <button class="btn-filter" onclick="filtrar('completadas')" id="btn-completadas">Completadas <span
-                    class="badge badge-primary" id="stat-completadas">0</span></button>
+                <div class="filtros">
+                    <button class="btn-filter active" id="btn-todas" onclick="filtrar('todas')">Todas <span class="badge" id="stat-todas">0</span></button>
+                    <button class="btn-filter" id="btn-pendientes" onclick="filtrar('pendientes')">Pendientes <span class="badge badge-warning" id="stat-pendientes">0</span></button>
+                    <button class="btn-filter" id="btn-completadas" onclick="filtrar('completadas')">Completadas <span class="badge badge-primary" id="stat-completadas">0</span></button>
+                    <button class="btn-filter" id="btn-papelera" onclick="filtrar('papelera')">🗑 Papelera <span class="badge badge-danger" id="stat-papelera">0</span></button>
+                </div>
+
+        <div class="resumen-vencimientos">
+            <div class="resumen-item">
+                <div class="resumen-texto">Vencen Hoy: <span id="vence-hoy" class="badge badge-danger">0</span></div>
+                <div class="resumen-fecha" id="rango-hoy"></div>
+            </div>
+            <div class="resumen-item">
+                <div class="resumen-texto">Vencen Semana: <span id="vence-semana" class="badge badge-warning">0</span>
+                </div>
+                <div class="resumen-fecha" id="rango-semana"></div>
+            </div>
+            <div class="resumen-item">
+                <div class="resumen-texto">Vencen Mes: <span id="vence-mes" class="badge badge-primary">0</span></div>
+                <div class="resumen-fecha" id="rango-mes"></div>
+            </div>
         </div>
 
         <ul id="listaTareas"></ul>

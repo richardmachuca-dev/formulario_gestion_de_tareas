@@ -65,6 +65,21 @@ form {
     gap: 5px;
 }
 
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.input-label {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
 input, select {
     width: 100%;
     padding: 12px;
@@ -82,13 +97,76 @@ input:focus, select:focus {
     box-shadow: 0 0 8px rgba(0, 255, 204, 0.3);
 }
 
+select:invalid {
+    color: var(--text-muted);
+}
+
 option {
     background-color: var(--panel-bg);
     color: var(--text-main);
 }
 
+option[value=""] {
+    color: var(--text-muted);
+}
+
 input[type="date"] {
     color-scheme: dark;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+input.inline-input, input[type="time"].inline-input, input[type="date"].inline-input {
+    padding: 5px;
+    font-size: 0.85rem;
+    border-radius: 5px;
+    width: auto;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--accent-primary);
+    color: var(--text-main);
+    color-scheme: dark;
+}
+
+.time-controls-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.time-picker {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.time-picker select {
+    padding: 12px 5px;
+    width: auto;
+    text-align: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.time-separator {
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+.time-picker.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-label {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    cursor: pointer;
+    white-space: nowrap;
 }
 
 button {
@@ -149,6 +227,40 @@ button {
     color: var(--accent-primary);
 }
 
+.badge-danger {
+    background: rgba(255, 51, 51, 0.2);
+    color: var(--accent-danger);
+}
+
+.resumen-vencimientos {
+    display: flex;
+    justify-content: space-between;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.resumen-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.resumen-texto {
+    display: flex;
+    align-items: center;
+}
+
+.resumen-fecha {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
 .btn-filter.active .badge {
     background: rgba(0, 0, 0, 0.3);
     color: white;
@@ -177,8 +289,7 @@ li {
 }
 
 li.completada {
-    border-left-color: var(--text-muted) !important;
-    opacity: 0.6;
+    opacity: 0.5;
 }
 
 li.completada .task-title {
@@ -195,6 +306,24 @@ li.completada .task-title {
 .task-title {
     font-size: 1.1rem;
     font-weight: 600;
+}
+
+.status-icon {
+    margin-right: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.status-icon.pending {
+    color: #ffaa00; /* Amarillo */
+}
+
+.status-icon.expired {
+    color: #ff3333; /* Rojo */
+}
+
+.status-icon.completed {
+    color: #00ff44; /* Verde neón */
 }
 
 .task-meta {
